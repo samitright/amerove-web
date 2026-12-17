@@ -26,14 +26,14 @@ export function ProductCard({ product }: { product: ProductWithSeller }) {
       </Link>
       <div className="mt-auto flex items-center justify-between gap-2 pt-2">
         <div className="flex flex-col">
-          <span className="font-display text-xl font-black text-ink">{formatPrice(product.priceCents)}</span>
+          <span className="font-display text-xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
           <Rating rating={product.rating} count={product.reviewCount} />
         </div>
         {/* Cart is wired in build step 3 */}
         <button
           type="button"
           aria-label={`Add ${product.title} to cart`}
-          className="rounded-full bg-brick px-4 py-2 text-sm font-bold text-white hover:bg-brick-dark focus-visible:outline-2 focus-visible:outline-brick"
+          className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-brick"
         >
           Add
         </button>

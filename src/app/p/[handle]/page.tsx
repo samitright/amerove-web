@@ -66,11 +66,11 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
 
         <div>
           <MakerChip seller={product.seller} size="md" />
-          <h1 className="mt-5 font-display text-4xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-ink sm:text-5xl">
             {product.title}
           </h1>
           <div className="mt-4 flex items-center gap-4">
-            <span className="font-display text-3xl font-black text-ink">{formatPrice(product.priceCents)}</span>
+            <span className="font-display text-3xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
             <a href="#reviews" className="hover:underline">
               <Rating rating={product.rating} count={product.reviewCount} />
             </a>

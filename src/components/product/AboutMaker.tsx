@@ -8,8 +8,8 @@ export function AboutMaker({ seller }: { seller: Seller }) {
     <section className="overflow-hidden rounded-3xl bg-ink text-white">
       <div className="grid gap-8 p-8 md:grid-cols-[1fr_320px] md:p-10">
         <div>
-          <p className="text-sm font-bold uppercase tracking-widest text-white/60">Meet the maker</p>
-          <h2 className="mt-2 font-display text-4xl font-black uppercase leading-none">{seller.shopName}</h2>
+          <p className="text-sm font-semibold uppercase tracking-widest text-white/60">Meet the maker</p>
+          <h2 className="mt-2 font-display text-4xl font-extrabold leading-tight">{seller.shopName}</h2>
           <p className="mt-2 text-white/75">
             {seller.firstName} · {seller.city}, {seller.state} · making since {seller.since}
           </p>

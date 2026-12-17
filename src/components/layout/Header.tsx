@@ -17,7 +17,7 @@ export function Logo() {
           <path d="M12 3.5l2.47 5.01 5.53.8-4 3.9.94 5.5L12 16.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8z" />
         </svg>
       </span>
-      <span className="font-display text-2xl font-black uppercase tracking-wide text-white">Amerove</span>
+      <span className="font-display text-2xl font-extrabold tracking-tight text-white">Amerove</span>
     </Link>
   );
 }
@@ -44,7 +44,7 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
         </form>
 
         <nav className="ml-auto flex items-center gap-5 text-sm font-semibold text-white sm:ml-0">
-          <Link href="/sell" className="hidden rounded-full bg-brick px-4 py-2 text-white hover:bg-brick-dark sm:inline-block">
+          <Link href="/sell" className="hidden rounded-full border border-white/60 px-4 py-2 text-white hover:bg-white hover:text-ink sm:inline-block">
             Sell Here
           </Link>
           <Link href="/sell" className="sm:hidden hover:text-white/75">Sell</Link>
@@ -55,13 +55,13 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
           <Link href="/cart" className="relative flex items-center gap-1 hover:text-white/75">
             <Icon className="h-5 w-5" d={<><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>} />
             <span>Cart</span>
-            <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brick px-1 text-xs font-semibold text-white">
+            <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-ink">
               {cartCount}
             </span>
           </Link>
         </nav>
       </div>
-      <div aria-hidden className="stripes h-1.5" />
+      <div aria-hidden className="stripes h-1" />
     </div>
   );
 }

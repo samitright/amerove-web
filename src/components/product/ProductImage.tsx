@@ -5,13 +5,13 @@ import { CategoryIcon } from "@/components/icons/CategoryIcon";
 // When imageUrl exists we show it; otherwise a soft tile with the category icon.
 const tint: Record<CategorySlug, string> = {
   home: "bg-cream text-ink",
-  fashion: "bg-cream text-brick",
+  fashion: "bg-cream text-ink",
   food: "bg-cream text-ink",
-  tools: "bg-cream text-brick",
+  tools: "bg-cream text-ink",
   beauty: "bg-cream text-ink",
-  pets: "bg-cream text-brick",
+  pets: "bg-cream text-ink",
   outdoor: "bg-cream text-ink",
-  toys: "bg-cream text-brick",
+  toys: "bg-cream text-ink",
 };
 
 export function ProductImage({

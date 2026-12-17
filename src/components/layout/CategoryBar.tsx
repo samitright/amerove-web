@@ -3,10 +3,10 @@ import type { Category } from "@/lib/types";
 
 export function CategoryBar({ categories }: { categories: Category[] }) {
   return (
-    <nav aria-label="Categories" className="border-b border-sand bg-white text-sm font-semibold uppercase tracking-wide">
+    <nav aria-label="Categories" className="border-b border-sand bg-white text-sm font-medium">
       <ul className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto whitespace-nowrap px-4 py-3 text-ink">
         <li>
-          <Link href="/categories" className="text-brick hover:text-brick-dark">★ All Categories</Link>
+          <Link href="/categories" className="font-semibold hover:text-brick">All Categories</Link>
         </li>
         {categories.map((c) => (
           <li key={c.slug}>

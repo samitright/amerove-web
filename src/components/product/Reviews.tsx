@@ -7,11 +7,11 @@ export function Reviews({ reviews, rating, reviewCount }: { reviews: Review[]; r
   return (
     <section id="reviews">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="flex items-center gap-2 font-display text-3xl font-black uppercase tracking-tight text-ink">
-          <span aria-hidden className="text-2xl text-brick">★</span>What buyers say
+        <h2 className="flex items-center gap-2 font-display text-3xl font-extrabold tracking-tight text-ink">
+          What buyers say
         </h2>
         <p className="text-ink/70">
-          <span className="font-display text-2xl font-black text-ink">{rating.toFixed(1)}</span> average from{" "}
+          <span className="font-display text-2xl font-bold text-ink">{rating.toFixed(1)}</span> average from{" "}
           {reviewCount.toLocaleString("en-US")} buyers
         </p>
       </div>
