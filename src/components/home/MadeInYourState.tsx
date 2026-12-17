@@ -38,7 +38,7 @@ export function MadeInYourState({
         <p className="mb-4 text-gray-700">
           Made in <strong>{featuredState.state}</strong>
         </p>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

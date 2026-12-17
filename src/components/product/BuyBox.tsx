@@ -1,5 +1,4 @@
 import type { ProductWithSeller } from "@/lib/types";
-import { formatPrice } from "@/lib/format";
 import { CheckIcon } from "./VerifiedBadge";
 import { MapPinIcon } from "./MapPin";
 
@@ -7,49 +6,36 @@ import { MapPinIcon } from "./MapPin";
 export function BuyBox({ product }: { product: ProductWithSeller }) {
   const days = product.seller.shipsInDays;
   return (
-    <aside className="rounded-lg border border-sand p-4 lg:sticky lg:top-4">
-      <div className="text-2xl font-semibold text-gray-900">{formatPrice(product.priceCents)}</div>
-      <p className="mt-2 text-sm">
-        <span className="text-ink underline decoration-sand underline-offset-4">FREE delivery.</span>{" "}
-        <strong>Arrives in {days} {days === 1 ? "day" : "days"}</strong>
-      </p>
-      <p className="mt-1 flex items-center gap-1 text-xs text-gray-600">
-        <MapPinIcon className="h-4 w-4" /> Ships from {product.seller.city}, {product.seller.stateCode}
-      </p>
-      <p className="mt-3 text-lg font-medium text-pine">In Stock</p>
-
-      <form className="mt-3 space-y-2">
-        <label className="flex items-center gap-2 text-sm">
-          Qty:
-          <select name="qty" defaultValue="1" className="rounded-md border border-gray-300 bg-gray-50 px-2 py-1">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </select>
-        </label>
-        <button type="button" className="w-full rounded-full bg-brick py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-brick-dark">
+    <div>
+      <div className="flex flex-wrap items-center gap-3">
+        {/* Quantity stepper (static until the cart exists) */}
+        <div className="flex h-12 items-center rounded-full border-2 border-ink">
+          <button type="button" aria-label="Decrease quantity" className="h-full px-4 text-xl font-bold text-ink">−</button>
+          <span className="w-6 text-center font-bold text-ink" aria-live="polite">1</span>
+          <button type="button" aria-label="Increase quantity" className="h-full px-4 text-xl font-bold text-ink">+</button>
+        </div>
+        <button type="button" className="h-12 flex-1 rounded-full bg-brick px-6 font-bold uppercase tracking-wide text-white hover:bg-brick-dark">
           Add to Cart
         </button>
-        <button type="button" className="w-full rounded-full bg-ink py-2.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-ink-soft">
-          Buy Now
-        </button>
-      </form>
-
-      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-gray-600">
-        <dt>Made by</dt>
-        <dd className="text-ink underline decoration-sand underline-offset-4">{product.seller.shopName}</dd>
-        <dt>Made in</dt>
-        <dd>{product.seller.state}, USA</dd>
-        <dt>Returns</dt>
-        <dd>30-day returns</dd>
-      </dl>
-
-      <div className="mt-4 rounded-md bg-pine/5 p-3 text-xs text-pine ring-1 ring-pine/20">
-        <p className="flex items-center gap-1 font-semibold">
-          <CheckIcon className="h-4 w-4 text-pine" /> Money-Back Guarantee
-        </p>
-        <p className="mt-1">If it&apos;s not US-made, you get a full refund.</p>
       </div>
-    </aside>
+      <button type="button" className="mt-3 h-12 w-full rounded-full border-2 border-ink font-bold uppercase tracking-wide text-ink hover:bg-ink hover:text-white">
+        Buy Now
+      </button>
+
+      <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+        <li className="flex items-start gap-2 rounded-xl bg-cream p-3">
+          <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-brick" />
+          <span>Ships from {product.seller.city}, {product.seller.stateCode}. <strong>Arrives in {days} days.</strong></span>
+        </li>
+        <li className="flex items-start gap-2 rounded-xl bg-cream p-3">
+          <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-pine" />
+          <span><strong>Not US-made?</strong> Full refund, guaranteed.</span>
+        </li>
+        <li className="flex items-start gap-2 rounded-xl bg-cream p-3">
+          <span aria-hidden className="mt-0.5 shrink-0 text-lg leading-none text-brick">★</span>
+          <span>Free shipping. 30-day returns.</span>
+        </li>
+      </ul>
+    </div>
   );
 }
