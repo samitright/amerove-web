@@ -12,7 +12,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
   const products = await getProducts({ q });
   return (
     <>
-      <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+      <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
         {q ? <>Results for “{q}”</> : "All products"}
       </h1>
       <p className="mb-8 mt-1 text-ink/70">

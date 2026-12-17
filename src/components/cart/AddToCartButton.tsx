@@ -17,7 +17,7 @@ export function AddToCartButton({
   return (
     <button
       type="button"
-      aria-label={label === "Add" ? `Add ${line.title} to cart` : undefined}
+      aria-label={`Add ${line.title} to cart`}
       className={className}
       onClick={() => {
         addToCart(line, qty);

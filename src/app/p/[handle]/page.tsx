@@ -55,10 +55,10 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <div className="relative overflow-hidden rounded-3xl ring-1 ring-sand lg:sticky lg:top-6 lg:self-start">
+        <div className="relative overflow-hidden rounded-lg ring-1 ring-sand lg:sticky lg:top-6 lg:self-start">
           <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
           {product.verifiedUsMade && (
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-pine shadow">
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-md bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-pine shadow">
               <CheckIcon className="h-4 w-4" /> Verified US Made
             </span>
           )}
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
 
         <div>
           <MakerChip seller={product.seller} size="md" />
-          <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] tracking-tight text-ink sm:text-5xl">
             {product.title}
           </h1>
           <div className="mt-4 flex items-center gap-4">

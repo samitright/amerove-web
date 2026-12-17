@@ -25,7 +25,7 @@ export default function SellPage() {
       />
       <div className="grid gap-4 md:grid-cols-2">
         {perks.map(([t, d]) => (
-          <div key={t} className="rounded-2xl bg-cream p-6">
+          <div key={t} className="rounded-lg bg-cream p-6">
             <p className="flex items-center gap-2 font-semibold text-ink"><CheckIcon className="h-5 w-5 text-pine" />{t}</p>
             <p className="mt-2 text-ink/80">{d}</p>
           </div>

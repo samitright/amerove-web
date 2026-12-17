@@ -15,7 +15,7 @@ export function MakerLocation({ city, state }: { city: string; state: string }) 
       <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(#d9e0ec_1px,transparent_1px),linear-gradient(90deg,#d9e0ec_1px,transparent_1px)] [background-size:24px_24px]" />
       <div className="relative flex flex-col items-center">
         <MapPinIcon className="h-10 w-10 fill-brick text-white drop-shadow" />
-        <span className="mt-1 rounded-full bg-white px-3 py-1 text-sm font-semibold text-gray-900 shadow-sm">
+        <span className="mt-1 rounded-md bg-white px-3 py-1 text-sm font-semibold text-gray-900 shadow-sm">
           {city}, {state}
         </span>
       </div>

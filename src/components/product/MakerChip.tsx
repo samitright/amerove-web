@@ -6,7 +6,7 @@ export function MakerChip({ seller, size = "sm" }: { seller: Seller; size?: "sm"
   return (
     <Link href={`/makers/${seller.handle}`} className="group inline-flex items-center gap-2">
       {/* PLACEHOLDER avatar until makers upload a photo */}
-      <span className={`flex shrink-0 items-center justify-center rounded-full bg-ink font-display font-black text-white ${md ? "h-11 w-11 text-lg" : "h-6 w-6 text-[11px]"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-md bg-ink font-display font-black text-white ${md ? "h-11 w-11 text-lg" : "h-6 w-6 text-[11px]"}`}>
         {seller.firstName[0]}
       </span>
       <span className="min-w-0 leading-tight">

@@ -9,7 +9,7 @@ export default function ContactPage() {
   return (
     <Page narrow>
       <PageHeader title="Contact us" intro="Our support inbox opens together with checkout. Most answers are already in the Help Center." />
-      <Link href="/help" className="rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-soft">Go to the Help Center</Link>
+      <Link href="/help" className="rounded-md bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-soft">Go to the Help Center</Link>
     </Page>
   );
 }

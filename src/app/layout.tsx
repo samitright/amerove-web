@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { CategoryBar } from "@/components/layout/CategoryBar";
 import { TrustStrip } from "@/components/layout/TrustStrip";
@@ -7,8 +7,9 @@ import { Footer } from "@/components/layout/Footer";
 import { getCategories } from "@/lib/data";
 import "./globals.css";
 
-const display = Archivo({ variable: "--font-heading", subsets: ["latin"], axes: ["wdth"] });
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const display = Fraunces({ variable: "--font-heading", subsets: ["latin"] });
+const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] });
+const mono = IBM_Plex_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["500", "600"] });
 
 export const metadata: Metadata = {
   title: "Amerove: Everything Made in America",
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const categories = await getCategories();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header>
+          <TrustStrip />
           <Header />
           <CategoryBar categories={categories} />
-          <TrustStrip />
         </header>
         <main className="flex-1">{children}</main>
         <Footer />

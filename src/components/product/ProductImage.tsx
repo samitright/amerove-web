@@ -2,17 +2,7 @@ import type { CategorySlug } from "@/lib/types";
 import { CategoryIcon } from "@/components/icons/CategoryIcon";
 
 // PLACEHOLDER art until sellers upload real photos.
-// When imageUrl exists we show it; otherwise a soft tile with the category icon.
-const tint: Record<CategorySlug, string> = {
-  home: "bg-cream text-ink",
-  fashion: "bg-cream text-ink",
-  food: "bg-cream text-ink",
-  tools: "bg-cream text-ink",
-  beauty: "bg-cream text-ink",
-  pets: "bg-cream text-ink",
-  outdoor: "bg-cream text-ink",
-  toys: "bg-cream text-ink",
-};
+// When imageUrl exists we show it; otherwise the category icon on a paper tile.
 
 export function ProductImage({
   category,
@@ -28,8 +18,8 @@ export function ProductImage({
     return <img src={imageUrl} alt={alt} className="aspect-square w-full object-contain" />;
   }
   return (
-    <div className={`aspect-square w-full flex items-center justify-center ${tint[category]}`} role="img" aria-label={alt}>
-      <CategoryIcon slug={category} className="h-2/5 w-2/5" />
+    <div className={`aspect-square w-full flex items-center justify-center bg-paper text-ink/70`} role="img" aria-label={alt}>
+      <CategoryIcon slug={category} className="h-1/3 w-1/3" />
     </div>
   );
 }

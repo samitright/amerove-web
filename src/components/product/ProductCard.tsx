@@ -3,35 +3,42 @@ import type { ProductWithSeller } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { ProductImage } from "./ProductImage";
 import { Rating } from "./Stars";
-import { MakerChip } from "./MakerChip";
 import { CheckIcon } from "./VerifiedBadge";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { toCartLine } from "@/lib/cart-line";
 
 export function ProductCard({ product }: { product: ProductWithSeller }) {
   const href = `/p/${product.handle}`;
+  const s = product.seller;
   return (
-    <article className="group flex flex-col">
-      <Link href={href} className="relative mb-3 block overflow-hidden rounded-2xl ring-1 ring-sand">
-        <div className="transition duration-300 group-hover:scale-[1.03]">
-          <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
-        </div>
+    <article className="group flex flex-col rounded-lg border border-sand bg-white p-3 transition hover:border-ink/40 hover:shadow-sm">
+      <Link href={href} className="relative block overflow-hidden rounded-md">
+        <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
         {product.verifiedUsMade && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-pine shadow-sm">
-            <CheckIcon className="h-3.5 w-3.5" /> Verified US Made
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-pine ring-1 ring-sand">
+            <CheckIcon className="h-3 w-3" /> Verified US Made
           </span>
         )}
       </Link>
-      <MakerChip seller={product.seller} />
-      <Link href={href} className="mt-1.5 line-clamp-2 font-semibold text-ink hover:text-brick">
+      <p className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/55">
+        {s.city}, {s.stateCode}
+      </p>
+      <Link href={`/makers/${s.handle}`} className="text-xs font-medium text-ink/70 hover:text-brick">
+        By {s.firstName} · {s.shopName}
+      </Link>
+      <Link href={href} className="mt-1 line-clamp-2 text-[15px] font-semibold leading-snug text-ink hover:text-brick">
         {product.title}
       </Link>
-      <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-        <div className="flex flex-col">
-          <span className="font-display text-xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
-          <Rating rating={product.rating} count={product.reviewCount} />
-        </div>
-        <AddToCartButton line={toCartLine(product)} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-brick" />
+      <div className="mt-1">
+        <Rating rating={product.rating} count={product.reviewCount} />
+      </div>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+        <span className="font-display text-xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
+        <AddToCartButton
+          line={toCartLine(product)}
+          label="+ Add"
+          className="rounded-md bg-ink px-3 py-1.5 text-sm font-semibold text-cream hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-brick"
+        />
       </div>
     </article>
   );

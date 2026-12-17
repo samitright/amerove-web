@@ -12,10 +12,10 @@ export function CartView() {
 
   if (!lines.length) {
     return (
-      <div className="rounded-3xl bg-cream px-6 py-16 text-center">
+      <div className="rounded-lg bg-cream px-6 py-16 text-center">
         <p className="font-display text-2xl font-bold text-ink">Your cart is empty</p>
         <p className="mt-2 text-ink/70">Find something made by an American maker.</p>
-        <Link href="/categories" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-soft">
+        <Link href="/categories" className="mt-6 inline-block rounded-md bg-ink px-6 py-3 font-semibold text-white hover:bg-ink-soft">
           Start Shopping
         </Link>
       </div>
@@ -27,7 +27,7 @@ export function CartView() {
       <ul className="divide-y divide-sand border-y border-sand">
         {lines.map((l) => (
           <li key={l.productId} className="flex gap-4 py-5">
-            <Link href={`/p/${l.handle}`} className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-cream text-ink">
+            <Link href={`/p/${l.handle}`} className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-cream text-ink">
               <CategoryIcon slug={l.category as CategorySlug} className="h-10 w-10" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col">
@@ -49,13 +49,13 @@ export function CartView() {
         ))}
       </ul>
 
-      <aside className="h-fit rounded-3xl bg-cream p-6">
+      <aside className="h-fit rounded-lg bg-cream p-6">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt>Items ({count})</dt><dd>{formatPrice(subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Shipping</dt><dd>Free</dd></div>
           <div className="flex justify-between border-t border-sand pt-3 font-display text-lg font-bold text-ink"><dt>Total</dt><dd>{formatPrice(subtotal)}</dd></div>
         </dl>
-        <button type="button" disabled className="mt-5 h-12 w-full cursor-not-allowed rounded-full bg-ink/40 font-semibold text-white">
+        <button type="button" disabled className="mt-5 h-12 w-full cursor-not-allowed rounded-md bg-ink/40 font-semibold text-white">
           Checkout opens soon
         </button>
         <p className="mt-3 text-center text-xs text-ink/60">

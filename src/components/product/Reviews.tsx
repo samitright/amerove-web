@@ -7,7 +7,7 @@ export function Reviews({ reviews, rating, reviewCount }: { reviews: Review[]; r
   return (
     <section id="reviews">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="flex items-center gap-2 font-display text-3xl font-extrabold tracking-tight text-ink">
+        <h2 className="flex items-center gap-2 font-display text-3xl font-bold tracking-tight text-ink">
           What buyers say
         </h2>
         <p className="text-ink/70">
@@ -17,7 +17,7 @@ export function Reviews({ reviews, rating, reviewCount }: { reviews: Review[]; r
       </div>
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map((r) => (
-          <li key={r.id} className="flex flex-col rounded-2xl bg-cream p-5">
+          <li key={r.id} className="flex flex-col rounded-lg bg-cream p-5">
             <Stars rating={r.rating} />
             <p className="mt-2 font-semibold text-ink">“{r.title}”</p>
             <p className="mt-1 flex-1 text-sm leading-relaxed text-ink/80">{r.body}</p>

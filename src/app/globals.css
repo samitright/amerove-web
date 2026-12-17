@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
-/* Amerove brand: "Bold Americana" (navy, red, white, stars) */
+/* Amerove brand: warm workshop look (serif + cream + ink) */
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
 }
 
 @theme {
-  --color-ink: #0a3161; /* flag navy: text, header, secondary buttons */
-  --color-ink-soft: #154a8a;
-  --color-cream: #f3f6fb; /* light section background */
-  --color-sand: #d9e0ec; /* borders */
-  --color-brick: #b31942; /* flag red: Add to Cart, accents */
-  --color-brick-dark: #8e1234;
-  --color-brass: #e0a526; /* stars */
-  --color-pine: #1f7a3f; /* Verified US Made */
+  --color-ink: #0f1d2e; /* text, dark buttons, top bar */
+  --color-ink-soft: #24344a;
+  --color-cream: #f6f3ec; /* page background */
+  --color-sand: #e3dccd; /* borders */
+  --color-paper: #fbf9f4; /* image wells */
+  --color-brick: #a63a2f; /* small accent only */
+  --color-brick-dark: #86291f;
+  --color-brass: #b8862b; /* stars */
+  --color-pine: #2f6b3b; /* Verified US Made */
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-cream);
   color: var(--color-ink);
 }

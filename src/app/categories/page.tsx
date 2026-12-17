@@ -15,7 +15,7 @@ export default async function CategoriesPage() {
         {categories.map((c) => {
           const n = products.filter((p) => p.category === c.slug).length;
           return (
-            <Link key={c.slug} href={`/c/${c.slug}`} className="group flex items-center gap-4 rounded-2xl border border-sand p-5 hover:border-ink">
+            <Link key={c.slug} href={`/c/${c.slug}`} className="group flex items-center gap-4 rounded-lg border border-sand p-5 hover:border-ink">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cream text-ink group-hover:bg-ink group-hover:text-white">
                 <CategoryIcon slug={c.slug} className="h-7 w-7" />
               </span>

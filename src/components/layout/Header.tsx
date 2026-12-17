@@ -1,56 +1,59 @@
 import Link from "next/link";
 import { CartCount } from "@/components/cart/CartCount";
 
-function Icon({ d, className }: { d: React.ReactNode; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      {d}
-    </svg>
-  );
-}
-
 export function Logo() {
   return (
-    <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white font-display text-xl font-extrabold text-ink">A</span>
-      <span className="font-display text-2xl font-extrabold tracking-tight text-white">Amerove</span>
+    <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink">
+      <span className="flex h-9 w-9 items-center justify-center border-2 border-ink font-display text-lg font-bold text-ink">A</span>
+      <span className="leading-none">
+        <span className="block font-display text-xl font-bold tracking-[0.12em] text-ink">AMEROVE</span>
+        <span className="mt-0.5 block font-mono text-[9px] font-medium tracking-[0.3em] text-ink/60">MADE IN U.S.A.</span>
+      </span>
     </Link>
   );
 }
 
+const nav = [
+  ["Shop", "/categories"],
+  ["Makers", "/makers"],
+  ["By State", "/states"],
+  ["Guarantee", "/guarantee"],
+] as const;
+
 export function Header() {
   return (
-    <div className="bg-ink">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap sm:gap-8">
+    <div className="border-b border-sand bg-white">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
         <Logo />
 
-        {/* Search: submits to /search (build step 5) */}
-        <form action="/search" role="search" className="order-last w-full sm:order-none sm:flex-1">
+        {/* Big search: the main way to shop */}
+        <form action="/search" role="search" className="order-last w-full lg:order-none lg:w-auto lg:flex-1">
           <label htmlFor="q" className="sr-only">Search</label>
-          <div className="flex h-11 items-center gap-2 rounded-full bg-white px-4 ring-2 ring-transparent focus-within:ring-brick">
-            <Icon className="h-5 w-5 text-ink/60" d={<><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>} />
-            <input
-              id="q"
-              name="q"
-              type="search"
-              placeholder="Search 100% US-made..."
-              className="min-w-0 flex-1 bg-transparent text-ink placeholder:text-ink/50 outline-none"
-            />
+          <div className="flex h-11 items-center gap-2 rounded-md border border-sand bg-cream px-3 focus-within:border-ink">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ink/50" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" strokeLinecap="round" />
+            </svg>
+            <input id="q" name="q" type="search" placeholder="Search 100% US-made..." className="min-w-0 flex-1 bg-transparent text-ink placeholder:text-ink/50 outline-none" />
+            <button type="submit" className="hidden rounded bg-ink px-3 py-1.5 text-sm font-semibold text-cream hover:bg-ink-soft sm:block">Search</button>
           </div>
         </form>
 
-        <nav className="ml-auto flex items-center gap-5 text-sm font-semibold text-white sm:ml-0">
-          <Link href="/sell" className="hidden rounded-full border border-white/60 px-4 py-2 text-white hover:bg-white hover:text-ink sm:inline-block">
-            Sell Here
-          </Link>
-          <Link href="/sell" className="sm:hidden hover:text-white/75">Sell</Link>
-          <Link href="/account" className="flex items-center gap-1 hover:text-white/75">
-            <Icon className="h-5 w-5" d={<><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></>} />
-            <span>Account</span>
-          </Link>
-          <Link href="/cart" className="relative flex items-center gap-1 hover:text-white/75">
-            <Icon className="h-5 w-5" d={<><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>} />
-            <span>Cart</span>
+        <nav className="ml-auto flex items-center gap-1 text-sm font-medium text-ink lg:ml-0">
+          {nav.map(([label, href]) => (
+            <Link key={href} href={href} className="hidden rounded px-2 py-2 hover:bg-cream xl:block">
+              {label}
+            </Link>
+          ))}
+          <Link href="/sell" className="rounded px-2 py-2 font-semibold text-brick hover:bg-cream">Sell</Link>
+          <Link href="/account" className="ml-1 rounded-md border border-sand px-3 py-2 hover:border-ink">Account</Link>
+          <Link href="/cart" className="ml-1 flex items-center gap-1.5 rounded-md bg-ink px-3 py-2 font-semibold text-cream hover:bg-ink-soft">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="9" cy="20" r="1.4" />
+              <circle cx="17" cy="20" r="1.4" />
+            </svg>
+            Cart
             <CartCount />
           </Link>
         </nav>
