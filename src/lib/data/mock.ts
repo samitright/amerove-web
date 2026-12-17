@@ -1,6 +1,6 @@
 // Mock implementation of the storefront data API.
 import type { DataSource } from "./source";
-import { categories, products, sellers } from "./mock-data";
+import { categories, products, reviews, sellers } from "./mock-data";
 import type { ProductWithSeller, StateSummary } from "@/lib/types";
 
 function withSeller(p: (typeof products)[number]): ProductWithSeller {
@@ -40,5 +40,25 @@ export const mockSource: DataSource = {
 
   async listFeaturedMakers(limit = 3) {
     return sellers.filter((s) => s.verified).slice(0, limit);
+  },
+
+  async listProductHandles() {
+    return products.map((p) => p.handle);
+  },
+
+  async getProduct(handle) {
+    const p = products.find((x) => x.handle === handle);
+    return p ? withSeller(p) : null;
+  },
+
+  async listProductsBySeller(sellerId, excludeId, limit = 4) {
+    return products
+      .filter((p) => p.sellerId === sellerId && p.id !== excludeId)
+      .slice(0, limit)
+      .map(withSeller);
+  },
+
+  async listReviews(productId) {
+    return reviews.filter((r) => r.productId === productId);
   },
 };

@@ -27,6 +27,8 @@ export interface Seller {
   stateCode: string; // "OH"
   story: string;
   verified: boolean; // passed Amerove verification
+  shipsInDays: number; // seller's own shipping promise until we add a 3PL
+  since: number; // year the maker started
 }
 
 export interface Product {
@@ -41,6 +43,8 @@ export interface Product {
   sellerId: string;
   imageUrl?: string; // real photo once sellers upload; placeholder art if missing
   verifiedUsMade: boolean;
+  description: string;
+  highlights: string[]; // "About this item" bullets
 }
 
 export interface ProductWithSeller extends Product {
@@ -51,4 +55,16 @@ export interface StateSummary {
   state: string;
   stateCode: string;
   makerCount: number;
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  author: string;
+  authorState: string;
+  rating: number; // 1-5
+  title: string;
+  body: string;
+  date: string; // ISO date
+  verifiedPurchase: boolean;
 }

@@ -36,3 +36,27 @@ export async function getFeaturedMakers(limit?: number) {
   cacheLife("hours");
   return source.listFeaturedMakers(limit);
 }
+
+export async function getProductHandles() {
+  "use cache";
+  cacheLife("hours");
+  return source.listProductHandles();
+}
+
+export async function getProduct(handle: string) {
+  "use cache";
+  cacheLife("hours");
+  return source.getProduct(handle);
+}
+
+export async function getProductsBySeller(sellerId: string, excludeId?: string, limit?: number) {
+  "use cache";
+  cacheLife("hours");
+  return source.listProductsBySeller(sellerId, excludeId, limit);
+}
+
+export async function getReviews(productId: string) {
+  "use cache";
+  cacheLife("hours");
+  return source.listReviews(productId);
+}

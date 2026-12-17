@@ -16,4 +16,8 @@ export const medusaSource: DataSource = {
   listProductsByState: async () => notYet(),
   listStates: async () => notYet(),
   listFeaturedMakers: async () => notYet(),
+  listProductHandles: async () => notYet(),
+  getProduct: async () => notYet(),
+  listProductsBySeller: async () => notYet(),
+  listReviews: async () => notYet(),
 };
