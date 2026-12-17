@@ -21,7 +21,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[slug]">) {
   const products = await getProducts({ category: category.slug });
   return (
     <Page>
-      <PageHeader kicker="Category" title={category.name} intro={`${category.blurb}. All made in the USA.`} />
+      <PageHeader title={category.name} intro={`${category.blurb}. All made in the USA.`} />
       <ProductGrid products={products} emptyText={`No ${category.name.toLowerCase()} products yet.`} />
     </Page>
   );

@@ -4,10 +4,10 @@ import { CartCount } from "@/components/cart/CartCount";
 export function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink">
-      <span className="flex h-9 w-9 items-center justify-center border-2 border-ink font-display text-lg font-bold text-ink">A</span>
+      <span className="flex h-9 w-9 items-center justify-center border-2 border-ink font-[family-name:var(--font-logo)] text-lg font-bold text-ink">A</span>
       <span className="leading-none">
-        <span className="block font-display text-xl font-bold tracking-[0.12em] text-ink">AMEROVE</span>
-        <span className="mt-0.5 block font-mono text-[9px] font-medium tracking-[0.3em] text-ink/60">MADE IN U.S.A.</span>
+        <span className="block font-[family-name:var(--font-logo)] text-xl font-bold tracking-[0.12em] text-ink">AMEROVE</span>
+        <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.3em] text-ink/60">MADE IN U.S.A.</span>
       </span>
     </Link>
   );

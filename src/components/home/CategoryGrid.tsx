@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 export function CategoryGrid({ categories, counts }: { categories: Category[]; counts: Record<string, number> }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-12">
-      <SectionHeading title="Shop by Department" intro="Eight departments. Every maker verified before listing." href="/categories" linkText="All departments" />
+      <SectionHeading title="Shop by Department" href="/categories" linkText="All departments" />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {categories.map((c) => (
           <Link key={c.slug} href={`/c/${c.slug}`} className="group flex items-center gap-3 rounded-lg border border-sand bg-white p-4 transition hover:border-ink">
@@ -17,7 +17,7 @@ export function CategoryGrid({ categories, counts }: { categories: Category[]; c
               <span className="block font-semibold text-ink">{c.name}</span>
               <span className="block truncate text-xs text-ink/60">{c.blurb}</span>
             </span>
-            <span className="font-mono text-xs text-ink/50">{counts[c.slug] ?? 0}</span>
+            <span className="text-xs text-ink/50">{counts[c.slug] ?? 0}</span>
           </Link>
         ))}
       </div>

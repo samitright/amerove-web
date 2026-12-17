@@ -1,8 +1,8 @@
 export function PageHeader({ kicker, title, intro }: { kicker?: string; title: string; intro?: React.ReactNode }) {
   return (
     <header className="mb-8">
-      {kicker && <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brick">{kicker}</p>}
-      <h1 className="mt-1 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+      {kicker && <p className="text-xs font-medium text-brick">{kicker}</p>}
+      <h1 className="mt-1 text-3xl font-bold tracking-tight text-ink sm:text-4xl">{title}</h1>
       {intro && <div className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{intro}</div>}
     </header>
   );

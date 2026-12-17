@@ -19,7 +19,6 @@ export default function SellPage() {
   return (
     <Page>
       <PageHeader
-        kicker="For American makers"
         title="Sell where buyers want American"
         intro="Amerove is a marketplace only for products made in the USA. We're inviting our first 100 founding makers now."
       />

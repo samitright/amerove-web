@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "How Verification Works | Amerove" };
 export default function VerificationPage() {
   return (
     <Page narrow>
-      <PageHeader kicker="For makers" title="How verification works" intro="Every maker is checked before their first product goes live. Here's what we look at." />
+      <PageHeader title="How verification works" intro="Every maker is checked before their first product goes live. Here's what we look at." />
       <Prose>
         <h2>1. Who you are</h2>
         <p>Your legal name or business, a US address, and a US bank account for payouts.</p>

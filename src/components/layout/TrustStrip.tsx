@@ -4,7 +4,7 @@ import Link from "next/link";
 export function TrustStrip() {
   return (
     <div className="bg-ink text-cream">
-      <p className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center font-mono text-[11px] font-medium tracking-wide sm:text-xs">
+      <p className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[11px] font-medium tracking-wide sm:text-xs">
         <span>100% Made in USA</span>
         <span aria-hidden className="text-brick">•</span>
         <span>

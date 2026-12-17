@@ -24,7 +24,7 @@ export default async function StatePage({ params }: PageProps<"/states/[code]">)
   const products = await getProducts({ stateCode: state.code });
   return (
     <Page>
-      <PageHeader kicker="Shop by state" title={`Made in ${state.name}`} />
+      <PageHeader title={`Made in ${state.name}`} />
       <ProductGrid products={products} emptyText={`No makers from ${state.name} yet.`} />
     </Page>
   );

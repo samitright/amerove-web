@@ -37,6 +37,7 @@ export async function Footer() {
       </div>
       <div className="bg-ink py-4 text-center text-xs text-gray-400">
         © {new Date().getFullYear()} Amerove Group Inc. · Every product made in the USA by verified American makers.
+        <span className="mt-1 block">Preview store: makers and products shown are examples. Photos from Pexels.</span>
       </div>
     </footer>
   );

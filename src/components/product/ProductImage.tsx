@@ -15,7 +15,7 @@ export function ProductImage({
 }) {
   if (imageUrl) {
     // eslint-disable-next-line @next/next/no-img-element -- swap to next/image once image host is known
-    return <img src={imageUrl} alt={alt} className="aspect-square w-full object-contain" />;
+    return <img src={imageUrl} alt={alt} loading="lazy" className="aspect-square w-full bg-paper object-cover" />;
   }
   return (
     <div className={`aspect-square w-full flex items-center justify-center bg-paper text-ink/70`} role="img" aria-label={alt}>

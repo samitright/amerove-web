@@ -15,7 +15,7 @@ export function MadeInYourState({
   return (
     <section className="mt-14 border-y border-sand bg-white py-12">
       <div className="mx-auto max-w-7xl px-4">
-        <SectionHeading kicker="Origin explorer" title="Made in Your State" intro="Pick a state to see what's made there." href="/states" linkText="All 50 states" />
+        <SectionHeading title="Made in Your State" href="/states" linkText="All 50 states" />
         <div className="mb-6 flex flex-wrap gap-2">
           {states.map((s) => {
             const active = s.stateCode === featuredState.stateCode;

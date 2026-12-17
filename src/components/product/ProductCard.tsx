@@ -15,12 +15,12 @@ export function ProductCard({ product }: { product: ProductWithSeller }) {
       <Link href={href} className="relative block overflow-hidden rounded-md">
         <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
         {product.verifiedUsMade && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-white/95 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-pine ring-1 ring-sand">
+          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-white/95 px-1.5 py-0.5 text-xs font-medium text-pine ring-1 ring-sand">
             <CheckIcon className="h-3 w-3" /> Verified US Made
           </span>
         )}
       </Link>
-      <p className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/55">
+      <p className="mt-3 text-xs font-medium text-ink/55">
         {s.city}, {s.stateCode}
       </p>
       <Link href={`/makers/${s.handle}`} className="text-xs font-medium text-ink/70 hover:text-brick">
