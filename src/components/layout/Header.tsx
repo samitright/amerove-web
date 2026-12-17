@@ -15,8 +15,6 @@ export function Logo() {
 
 const nav = [
   ["Shop", "/categories"],
-  ["Makers", "/makers"],
-  ["By State", "/states"],
   ["Guarantee", "/guarantee"],
 ] as const;
 

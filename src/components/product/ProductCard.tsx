@@ -32,6 +32,9 @@ export function ProductCard({ product }: { product: ProductWithSeller }) {
       <div className="mt-1">
         <Rating rating={product.rating} count={product.reviewCount} />
       </div>
+      <p className="mt-1 text-xs text-ink/65">
+        Free shipping · <span className="font-medium text-ink">arrives in {s.shipsInDays} days</span>
+      </p>
       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
         <span className="font-display text-xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
         <AddToCartButton

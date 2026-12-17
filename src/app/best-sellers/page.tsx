@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getBestSellers } from "@/lib/data";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { FilterableGrid } from "@/components/product/FilterableGrid";
 import { Page, PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Best Sellers | Amerove" };
@@ -10,7 +10,7 @@ export default async function BestSellersPage() {
   return (
     <Page>
       <PageHeader title="Best Sellers" intro="What American shoppers love most right now." />
-      <ProductGrid products={products} />
+      <FilterableGrid products={products} />
     </Page>
   );
 }

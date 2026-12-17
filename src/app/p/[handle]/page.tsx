@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCategories, getProduct, getProductHandles, getProductsBySeller, getReviews } from "@/lib/data";
+import { getBestSellers, getCategories, getProduct, getProductHandles, getProducts, getProductsBySeller, getReviews } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 import { ProductImage } from "@/components/product/ProductImage";
 import { Rating } from "@/components/product/Stars";
@@ -27,6 +27,11 @@ export async function generateMetadata({ params }: PageProps<"/p/[handle]">): Pr
   return {
     title: `${product.title} | Made in ${product.seller.state} | Amerove`,
     description: product.description,
+    openGraph: {
+      title: `${product.title}, made in ${product.seller.state}`,
+      description: product.description,
+      images: product.imageUrl ? [product.imageUrl] : undefined,
+    },
   };
 }
 
@@ -35,15 +40,36 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
   const product = await getProduct(handle);
   if (!product) notFound();
 
-  const [reviews, moreFromMaker, categories] = await Promise.all([
+  const [reviews, moreFromMaker, categories, sameCategory, popular] = await Promise.all([
     getReviews(product.id),
     getProductsBySeller(product.sellerId, product.id, 4),
     getCategories(),
+    getProducts({ category: product.category }),
+    getBestSellers(12),
   ]);
+  // "You may also like": same department first, then popular items, never this maker's (shown above)
+  const seen = new Set([product.id, ...moreFromMaker.map((p) => p.id)]);
+  const alsoLike = [...sameCategory, ...popular].filter((p) => !seen.has(p.id) && seen.add(p.id)).slice(0, 4);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: product.imageUrl ? [product.imageUrl] : undefined,
+    brand: { "@type": "Brand", name: product.seller.shopName },
+    countryOfOrigin: "US",
+    offers: {
+      "@type": "Offer",
+      price: (product.priceCents / 100).toFixed(2),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+  };
   const category = categories.find((c) => c.slug === product.category);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/60">
         <Link href="/" className="hover:text-brick">Amerove</Link>
         {category && (
@@ -94,8 +120,19 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
       {moreFromMaker.length > 0 && (
         <section className="mt-16">
           <SectionHeading title={`More from ${product.seller.firstName}`} href={`/makers/${product.seller.handle}`} />
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
             {moreFromMaker.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {alsoLike.length > 0 && (
+        <section className="mt-16">
+          <SectionHeading title="You may also like" />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {alsoLike.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>

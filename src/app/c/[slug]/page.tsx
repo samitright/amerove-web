@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategories, getProducts } from "@/lib/data";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { FilterableGrid } from "@/components/product/FilterableGrid";
 import { Page, PageHeader } from "@/components/ui/PageHeader";
 
 export async function generateStaticParams() {
@@ -22,7 +22,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[slug]">) {
   return (
     <Page>
       <PageHeader title={category.name} intro={`${category.blurb}. All made in the USA.`} />
-      <ProductGrid products={products} emptyText={`No ${category.name.toLowerCase()} products yet.`} />
+      <FilterableGrid products={products} emptyText={`No ${category.name.toLowerCase()} products yet.`} />
     </Page>
   );
 }

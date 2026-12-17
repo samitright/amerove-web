@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProducts } from "@/lib/data";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { FilterableGrid } from "@/components/product/FilterableGrid";
 import { Page } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Search | Amerove" };
@@ -18,7 +18,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
       <p className="mb-8 mt-1 text-ink/70">
         {products.length} {products.length === 1 ? "product" : "products"}, all made in the USA
       </p>
-      <ProductGrid products={products} emptyText={q ? `Nothing matches “${q}” yet.` : "No products yet."} />
+      <FilterableGrid products={products} emptyText={q ? `Nothing matches “${q}” yet.` : "No products yet."} />
     </>
   );
 }

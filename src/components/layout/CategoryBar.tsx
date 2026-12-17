@@ -11,6 +11,9 @@ export function CategoryBar({ categories }: { categories: Category[] }) {
             <Link href={`/c/${c.slug}`} className="text-ink/80 hover:text-brick">{c.name}</Link>
           </li>
         ))}
+        <li aria-hidden className="h-4 w-px bg-sand" />
+        <li><Link href="/makers" className="text-ink/80 hover:text-brick">Makers</Link></li>
+        <li><Link href="/states" className="text-ink/80 hover:text-brick">By State</Link></li>
       </ul>
     </nav>
   );

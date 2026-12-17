@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ProductWithSeller } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 
-export function ProductGrid({ products, emptyText = "No products here yet." }: { products: ProductWithSeller[]; emptyText?: string }) {
+export function ProductGrid({ products, emptyText = "No products here yet.", cols3 = false }: { products: ProductWithSeller[]; emptyText?: string; cols3?: boolean }) {
   if (!products.length) {
     return (
       <div className="rounded-lg bg-cream px-6 py-14 text-center">
@@ -15,7 +15,7 @@ export function ProductGrid({ products, emptyText = "No products here yet." }: {
     );
   }
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-4 md:grid-cols-3 ${cols3 ? "xl:grid-cols-4" : "lg:grid-cols-4"}`}>
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}
