@@ -13,7 +13,7 @@ export function MadeInYourState({
   products: ProductWithSeller[];
 }) {
   return (
-    <section className="mt-12 bg-[#f3f6fb] py-10">
+    <section className="mt-12 bg-cream py-10">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading title="Made in Your State" href="/states" linkText="All 50 states" />
         <div className="mb-6 flex flex-wrap gap-2">
@@ -26,7 +26,7 @@ export function MadeInYourState({
                 aria-current={active ? "true" : undefined}
                 className={`rounded-full border px-3 py-1 text-sm ${
                   active
-                    ? "border-[#131921] bg-[#131921] text-white"
+                    ? "border-ink bg-ink text-white"
                     : "border-gray-300 bg-white text-gray-800 hover:border-gray-500"
                 }`}
               >

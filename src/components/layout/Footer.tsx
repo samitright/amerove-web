@@ -3,7 +3,8 @@ import Link from "next/link";
 export async function Footer() {
   "use cache"; // lets us read the current year under Cache Components
   return (
-    <footer className="mt-12 bg-[#232f3e] text-gray-300 text-sm">
+    <footer className="mt-16 bg-ink text-gray-300 text-sm">
+      <div aria-hidden className="stripes h-1.5" />
       <div className="mx-auto max-w-7xl px-4 py-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
         <div>
           <h3 className="mb-2 font-bold text-white">Shop</h3>
@@ -35,7 +36,7 @@ export async function Footer() {
           </ul>
         </div>
       </div>
-      <div className="bg-[#131921] py-4 text-center text-xs text-gray-400">
+      <div className="bg-ink py-4 text-center text-xs text-gray-400">
         © {new Date().getFullYear()} Amerove Group Inc. · Every product made in the USA by verified American makers.
       </div>
     </footer>

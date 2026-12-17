@@ -5,20 +5,15 @@ import { SectionHeading } from "./SectionHeading";
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-10">
+    <section className="mx-auto max-w-7xl px-4 pt-14">
       <SectionHeading title="Shop by Category" href="/categories" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-4 gap-x-4 gap-y-6 sm:grid-cols-8">
         {categories.map((c) => (
-          <Link
-            key={c.slug}
-            href={`/c/${c.slug}`}
-            className="group flex flex-col items-center rounded-lg border border-gray-200 bg-white p-5 text-center transition hover:border-gray-300 hover:shadow-md"
-          >
-            <span className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#f3f6fb] text-[#131921] group-hover:bg-[#febd69]/30">
-              <CategoryIcon slug={c.slug} className="h-8 w-8" />
+          <Link key={c.slug} href={`/c/${c.slug}`} className="group flex flex-col items-center text-center">
+            <span className="mb-2 flex aspect-square w-full max-w-24 items-center justify-center rounded-full bg-cream text-ink ring-1 ring-sand transition group-hover:bg-brick group-hover:text-white group-hover:ring-brick">
+              <CategoryIcon slug={c.slug} className="h-1/2 w-1/2" />
             </span>
-            <span className="font-semibold text-gray-900">{c.name}</span>
-            <span className="mt-1 text-sm text-gray-500">{c.blurb}</span>
+            <span className="text-sm font-bold uppercase tracking-wide text-ink">{c.name}</span>
           </Link>
         ))}
       </div>

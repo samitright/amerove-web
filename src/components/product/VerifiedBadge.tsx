@@ -13,7 +13,7 @@ export function CheckIcon({ className }: { className?: string }) {
 export function VerifiedBadge({ size = "sm" }: { size?: "sm" | "md" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 font-semibold text-green-700 ${size === "md" ? "text-sm" : "text-xs"}`}
+      className={`inline-flex items-center gap-1 font-semibold text-pine ${size === "md" ? "text-sm" : "text-xs"}`}
     >
       <CheckIcon className={size === "md" ? "h-5 w-5" : "h-4 w-4"} />
       Verified US Made

@@ -1,10 +1,28 @@
 @import "tailwindcss";
 
+/* Amerove brand: "Bold Americana" (navy, red, white, stars) */
 @theme inline {
-  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #0a3161; /* flag navy: text, header, secondary buttons */
+  --color-ink-soft: #154a8a;
+  --color-cream: #f3f6fb; /* light section background */
+  --color-sand: #d9e0ec; /* borders */
+  --color-brick: #b31942; /* flag red: Add to Cart, accents */
+  --color-brick-dark: #8e1234;
+  --color-brass: #e0a526; /* stars */
+  --color-pine: #1f7a3f; /* Verified US Made */
 }
 
 body {
   background: #ffffff;
-  color: #0f1111;
+  color: var(--color-ink);
+}
+
+/* thin red/white stripe used under the header and as dividers */
+.stripes {
+  background: repeating-linear-gradient(90deg, var(--color-brick) 0 28px, #fff 28px 56px);
 }

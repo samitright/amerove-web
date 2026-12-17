@@ -57,16 +57,16 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr_300px]">
         {/* Big photo */}
-        <div className="overflow-hidden rounded-lg border border-gray-200">
+        <div className="overflow-hidden rounded-lg border border-sand">
           <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
         </div>
 
         {/* Details */}
         <div>
-          <h1 className="text-2xl font-semibold leading-snug text-gray-900 sm:text-3xl">{product.title}</h1>
+          <h1 className="font-display text-3xl font-black leading-tight text-ink sm:text-4xl">{product.title}</h1>
           <p className="mt-2 text-sm">
             By{" "}
-            <Link href={`/makers/${product.seller.handle}`} className="text-[#007185] hover:text-[#c7511f] hover:underline">
+            <Link href={`/makers/${product.seller.handle}`} className="text-ink underline decoration-sand underline-offset-4 hover:text-brick hover:underline">
               {product.seller.firstName} — {product.seller.shopName}
             </Link>
             <span className="text-gray-600"> · {product.seller.city}, {product.seller.state}</span>
@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
           <div className="mt-2">
             <VerifiedBadge size="md" />
           </div>
-          <hr className="my-4 border-gray-200" />
+          <hr className="my-4 border-sand" />
           <div className="text-3xl font-semibold text-gray-900">{formatPrice(product.priceCents)}</div>
           <p className="mt-4 text-gray-800">{product.description}</p>
           <h2 className="mt-6 font-bold text-gray-900">About this item</h2>
@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: PageProps<"/p/[handle]">) 
         </section>
       )}
 
-      <div className="mt-12 border-t border-gray-200 pt-10">
+      <div className="mt-12 border-t border-sand pt-10">
         <Reviews reviews={reviews} rating={product.rating} reviewCount={product.reviewCount} />
       </div>
     </div>

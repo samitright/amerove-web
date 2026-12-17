@@ -11,10 +11,10 @@ export function MapPinIcon({ className }: { className?: string }) {
 // Mapbox image) once we pick a map provider; it needs an API key.
 export function MakerLocation({ city, state }: { city: string; state: string }) {
   return (
-    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-lg bg-[#e8eef6] ring-1 ring-gray-200">
-      <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(#c9d6e8_1px,transparent_1px),linear-gradient(90deg,#c9d6e8_1px,transparent_1px)] [background-size:24px_24px]" />
+    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-lg bg-cream ring-1 ring-sand">
+      <div aria-hidden className="absolute inset-0 opacity-40 [background-image:linear-gradient(#d9e0ec_1px,transparent_1px),linear-gradient(90deg,#d9e0ec_1px,transparent_1px)] [background-size:24px_24px]" />
       <div className="relative flex flex-col items-center">
-        <MapPinIcon className="h-10 w-10 fill-[#b22234] text-white drop-shadow" />
+        <MapPinIcon className="h-10 w-10 fill-brick text-white drop-shadow" />
         <span className="mt-1 rounded-full bg-white px-3 py-1 text-sm font-semibold text-gray-900 shadow-sm">
           {city}, {state}
         </span>

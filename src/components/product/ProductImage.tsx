@@ -4,14 +4,14 @@ import { CategoryIcon } from "@/components/icons/CategoryIcon";
 // PLACEHOLDER art until sellers upload real photos.
 // When imageUrl exists we show it; otherwise a soft tile with the category icon.
 const tint: Record<CategorySlug, string> = {
-  home: "bg-amber-50 text-amber-700",
-  fashion: "bg-indigo-50 text-indigo-700",
-  food: "bg-orange-50 text-orange-700",
-  tools: "bg-slate-100 text-slate-700",
-  beauty: "bg-pink-50 text-pink-700",
-  pets: "bg-lime-50 text-lime-700",
-  outdoor: "bg-emerald-50 text-emerald-700",
-  toys: "bg-sky-50 text-sky-700",
+  home: "bg-cream text-ink",
+  fashion: "bg-cream text-brick",
+  food: "bg-cream text-ink",
+  tools: "bg-cream text-brick",
+  beauty: "bg-cream text-ink",
+  pets: "bg-cream text-brick",
+  outdoor: "bg-cream text-ink",
+  toys: "bg-cream text-brick",
 };
 
 export function ProductImage({
@@ -29,7 +29,7 @@ export function ProductImage({
   }
   return (
     <div className={`aspect-square w-full flex items-center justify-center ${tint[category]}`} role="img" aria-label={alt}>
-      <CategoryIcon slug={category} className="h-1/2 w-1/2 opacity-80" />
+      <CategoryIcon slug={category} className="h-2/5 w-2/5" />
     </div>
   );
 }

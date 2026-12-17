@@ -1,27 +1,52 @@
 import Link from "next/link";
+import type { Seller } from "@/lib/types";
 import { CheckIcon } from "@/components/product/VerifiedBadge";
 
-export function Hero() {
+export function Hero({ makers }: { makers: Seller[] }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f3f6fb] to-white">
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-20">
-        <p className="mb-3 inline-flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-700 ring-1 ring-green-200">
-          <CheckIcon className="h-4 w-4" /> Every seller verified. Every product US-made.
-        </p>
-        <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-[#131921] sm:text-6xl">
-          Everything Made in America.
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-gray-700">
-          Shop thousands of products from real American makers. No imports. No fake labels. If it&apos;s not US-made, you get a full refund.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/categories" className="rounded-full bg-[#ffd814] px-6 py-3 font-semibold text-gray-900 hover:bg-[#f7ca00]">
-            Start Shopping
-          </Link>
-          <Link href="/sell" className="rounded-full border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-900 hover:bg-gray-50">
-            Sell Your US-Made Products
-          </Link>
+    <section className="relative overflow-hidden bg-ink text-white">
+      <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 select-none text-[16rem] leading-none text-white/5">★</div>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-wider text-white">
+            <span className="text-brass">★★★</span> Every maker verified
+          </p>
+          <h1 className="font-display text-5xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-7xl">
+            Everything Made in <span className="text-brick">America.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+            Real products from real American makers. No imports, no fake labels. If it&apos;s not US-made, you get your money back.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/categories" className="rounded-full bg-brick px-7 py-3 font-bold uppercase tracking-wide text-white hover:bg-brick-dark">
+              Start Shopping
+            </Link>
+            <Link href="/sell" className="rounded-full border-2 border-white px-7 py-3 font-bold uppercase tracking-wide text-white hover:bg-white hover:text-ink">
+              Sell With Us
+            </Link>
+          </div>
         </div>
+
+        {/* Maker stack: puts the people first */}
+        <ul className="space-y-3" aria-label="Some of our makers">
+          {makers.map((m, i) => (
+            <li
+              key={m.id}
+              className={`flex items-center gap-4 rounded-2xl bg-white p-4 text-ink shadow-lg ${i === 1 ? "lg:ml-10" : i === 2 ? "lg:ml-4" : ""}`}
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brick font-display text-xl font-black text-white">
+                {m.firstName[0]}
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-lg font-bold text-ink">{m.shopName}</p>
+                <p className="text-sm text-ink/70">
+                  {m.firstName} · {m.city}, {m.stateCode} · since {m.since}
+                </p>
+              </div>
+              <CheckIcon className="ml-auto h-5 w-5 shrink-0 text-pine" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

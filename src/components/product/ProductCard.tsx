@@ -8,32 +8,32 @@ import { VerifiedBadge } from "./VerifiedBadge";
 export function ProductCard({ product }: { product: ProductWithSeller }) {
   const href = `/p/${product.handle}`;
   return (
-    <article className="flex flex-col rounded-lg border border-gray-200 bg-white p-3 transition hover:shadow-md">
-      <Link href={href} className="mb-3 block overflow-hidden rounded-md">
-        <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
+    <article className="group flex flex-col">
+      <Link href={href} className="mb-3 block overflow-hidden rounded-2xl ring-1 ring-sand">
+        <div className="transition duration-300 group-hover:scale-[1.03]">
+          <ProductImage category={product.category} imageUrl={product.imageUrl} alt={product.title} />
+        </div>
       </Link>
-      <Link href={href} className="line-clamp-2 font-medium text-gray-900 hover:text-[#c7511f]">
+      <VerifiedBadge />
+      <Link href={href} className="mt-1 line-clamp-2 font-medium text-ink hover:text-brick">
         {product.title}
       </Link>
-      <Link href={`/makers/${product.seller.handle}`} className="mt-1 text-sm text-gray-600 hover:underline">
+      <Link href={`/makers/${product.seller.handle}`} className="mt-0.5 text-sm text-ink/70 hover:text-brick">
         By {product.seller.firstName} — {product.seller.state}
       </Link>
       <div className="mt-1">
         <Stars rating={product.rating} count={product.reviewCount} />
       </div>
-      <div className="mt-1 text-xl font-semibold text-gray-900">{formatPrice(product.priceCents)}</div>
-      {product.verifiedUsMade && (
-        <div className="mt-1">
-          <VerifiedBadge />
-        </div>
-      )}
-      {/* Cart is wired in build step 3 */}
-      <button
-        type="button"
-        className="mt-3 w-full rounded-full bg-[#ffd814] py-2 text-sm font-medium text-gray-900 hover:bg-[#f7ca00] focus-visible:outline-2 focus-visible:outline-[#c7511f]"
-      >
-        Add to Cart
-      </button>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+        <span className="font-display text-xl font-black text-ink">{formatPrice(product.priceCents)}</span>
+        {/* Cart is wired in build step 3 */}
+        <button
+          type="button"
+          className="rounded-full bg-brick px-4 py-2 text-sm font-bold text-white hover:bg-brick-dark focus-visible:outline-2 focus-visible:outline-brick"
+        >
+          Add to Cart
+        </button>
+      </div>
     </article>
   );
 }

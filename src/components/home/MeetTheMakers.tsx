@@ -9,10 +9,10 @@ export function MeetTheMakers({ makers }: { makers: Seller[] }) {
       <SectionHeading title="Meet The Makers" href="/makers" />
       <div className="grid gap-4 md:grid-cols-3">
         {makers.map((m) => (
-          <article key={m.id} className="flex flex-col rounded-lg border border-gray-200 bg-white p-5">
+          <article key={m.id} className="flex flex-col rounded-lg border border-sand bg-white p-5">
             <div className="flex items-center gap-3">
               {/* PLACEHOLDER avatar until makers upload a photo */}
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#131921] text-xl font-bold text-[#febd69]">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-xl font-bold text-brass">
                 {m.firstName[0]}
               </span>
               <div>
@@ -25,7 +25,7 @@ export function MeetTheMakers({ makers }: { makers: Seller[] }) {
             <p className="mt-3 flex-1 text-sm text-gray-700">{m.story}</p>
             <div className="mt-4 flex items-center justify-between">
               {m.verified && <VerifiedBadge />}
-              <Link href={`/makers/${m.handle}`} className="text-sm font-medium text-[#007185] hover:text-[#c7511f] hover:underline">
+              <Link href={`/makers/${m.handle}`} className="text-sm font-medium text-ink underline decoration-sand underline-offset-4 hover:text-brick hover:underline">
                 Visit shop →
               </Link>
             </div>

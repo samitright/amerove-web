@@ -21,7 +21,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero makers={makers} />
       <CategoryGrid categories={categories} />
       <BestSellers products={bestSellers} />
       {featuredState && <MadeInYourState states={states} featuredState={featuredState} products={stateProducts} />}

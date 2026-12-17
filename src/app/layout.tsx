@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { CategoryBar } from "@/components/layout/CategoryBar";
 import { TrustStrip } from "@/components/layout/TrustStrip";
@@ -7,7 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { getCategories } from "@/lib/data";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const display = Archivo({ variable: "--font-heading", subsets: ["latin"], axes: ["wdth"] });
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Amerove: Everything Made in America",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const categories = await getCategories();
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header>
           <Header />
