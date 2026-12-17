@@ -20,4 +20,7 @@ export const medusaSource: DataSource = {
   getProduct: async () => notYet(),
   listProductsBySeller: async () => notYet(),
   listReviews: async () => notYet(),
+  listProducts: async () => notYet(),
+  listSellers: async () => notYet(),
+  getSeller: async () => notYet(),
 };

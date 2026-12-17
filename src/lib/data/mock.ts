@@ -61,4 +61,28 @@ export const mockSource: DataSource = {
   async listReviews(productId) {
     return reviews.filter((r) => r.productId === productId);
   },
+
+  async listProducts(filter = {}) {
+    const words = (filter.q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    return products
+      .map(withSeller)
+      .filter((p) => !filter.category || p.category === filter.category)
+      .filter((p) => !filter.stateCode || p.seller.stateCode === filter.stateCode)
+      .filter((p) => !filter.sellerId || p.sellerId === filter.sellerId)
+      .filter((p) => {
+        if (!words.length) return true;
+        const text = [p.title, p.description, p.category, p.seller.shopName, p.seller.firstName, p.seller.state, p.seller.city, ...p.highlights]
+          .join(" ")
+          .toLowerCase();
+        return words.every((w) => text.includes(w));
+      });
+  },
+
+  async listSellers() {
+    return sellers;
+  },
+
+  async getSeller(handle) {
+    return sellers.find((s) => s.handle === handle) ?? null;
+  },
 };

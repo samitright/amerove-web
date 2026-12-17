@@ -3,7 +3,7 @@
 import { cacheLife } from "next/cache";
 import { mockSource } from "./mock";
 import { medusaSource } from "./medusa";
-import type { DataSource } from "./source";
+import type { DataSource, ProductFilter } from "./source";
 
 const source: DataSource = process.env.DATA_SOURCE === "medusa" ? medusaSource : mockSource;
 
@@ -59,4 +59,22 @@ export async function getReviews(productId: string) {
   "use cache";
   cacheLife("hours");
   return source.listReviews(productId);
+}
+
+export async function getProducts(filter?: ProductFilter) {
+  "use cache";
+  cacheLife("hours");
+  return source.listProducts(filter);
+}
+
+export async function getSellers() {
+  "use cache";
+  cacheLife("hours");
+  return source.listSellers();
+}
+
+export async function getSeller(handle: string) {
+  "use cache";
+  cacheLife("hours");
+  return source.getSeller(handle);
 }

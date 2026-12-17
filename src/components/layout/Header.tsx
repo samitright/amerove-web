@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CartCount } from "@/components/cart/CartCount";
 
 function Icon({ d, className }: { d: React.ReactNode; className?: string }) {
   return (
@@ -17,7 +18,7 @@ export function Logo() {
   );
 }
 
-export function Header({ cartCount = 0 }: { cartCount?: number }) {
+export function Header() {
   return (
     <div className="bg-ink">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-4 sm:flex-nowrap sm:gap-8">
@@ -50,9 +51,7 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
           <Link href="/cart" className="relative flex items-center gap-1 hover:text-white/75">
             <Icon className="h-5 w-5" d={<><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>} />
             <span>Cart</span>
-            <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-ink">
-              {cartCount}
-            </span>
+            <CartCount />
           </Link>
         </nav>
       </div>

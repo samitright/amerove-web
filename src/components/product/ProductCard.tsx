@@ -5,6 +5,8 @@ import { ProductImage } from "./ProductImage";
 import { Rating } from "./Stars";
 import { MakerChip } from "./MakerChip";
 import { CheckIcon } from "./VerifiedBadge";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { toCartLine } from "@/lib/cart-line";
 
 export function ProductCard({ product }: { product: ProductWithSeller }) {
   const href = `/p/${product.handle}`;
@@ -29,14 +31,7 @@ export function ProductCard({ product }: { product: ProductWithSeller }) {
           <span className="font-display text-xl font-bold text-ink">{formatPrice(product.priceCents)}</span>
           <Rating rating={product.rating} count={product.reviewCount} />
         </div>
-        {/* Cart is wired in build step 3 */}
-        <button
-          type="button"
-          aria-label={`Add ${product.title} to cart`}
-          className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-brick"
-        >
-          Add
-        </button>
+        <AddToCartButton line={toCartLine(product)} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-brick" />
       </div>
     </article>
   );

@@ -3,7 +3,7 @@ import type { Seller } from "@/lib/types";
 import { CheckIcon } from "./VerifiedBadge";
 import { MakerLocation } from "./MapPin";
 
-export function AboutMaker({ seller }: { seller: Seller }) {
+export function AboutMaker({ seller, showShopLink = true }: { seller: Seller; showShopLink?: boolean }) {
   return (
     <section className="overflow-hidden rounded-3xl bg-ink text-white">
       <div className="grid gap-8 p-8 md:grid-cols-[1fr_320px] md:p-10">
@@ -20,9 +20,9 @@ export function AboutMaker({ seller }: { seller: Seller }) {
                 <CheckIcon className="h-4 w-4 text-green-400" /> Verified US maker
               </span>
             )}
-            <Link href={`/makers/${seller.handle}`} className="rounded-full bg-white px-5 py-2 text-sm font-bold text-ink hover:bg-cream">
+            {showShopLink && <Link href={`/makers/${seller.handle}`} className="rounded-full bg-white px-5 py-2 text-sm font-bold text-ink hover:bg-cream">
               Visit {seller.firstName}&apos;s shop →
-            </Link>
+            </Link>}
           </div>
         </div>
         <MakerLocation city={seller.city} state={seller.state} />
