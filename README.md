@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amerove storefront (amerove.com) (Step 1: homepage)
 
-## Getting Started
+Next.js 16 (App Router) + Tailwind CSS 4. Mock data today, Medusa.js later.
 
-First, run the development server:
+## Run it locally
+Needs Node.js 20.9+ (22 LTS recommended): https://nodejs.org
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd amerove-web
+npm install
+cp .env.example .env.local   # optional, defaults to mock data
+npm run dev                  # open http://localhost:3000
+```
+Production check: `npm run build && npm start`
+
+## File structure
+```
+src/
+  app/
+    layout.tsx            # Header + category bar + trust strip + footer on every page
+    page.tsx              # Homepage: hero, categories, best sellers, state, makers
+    globals.css
+  components/
+    layout/  Header.tsx  CategoryBar.tsx  TrustStrip.tsx  Footer.tsx
+    home/    Hero.tsx  CategoryGrid.tsx  BestSellers.tsx  MadeInYourState.tsx  MeetTheMakers.tsx  SectionHeading.tsx
+    product/ ProductCard.tsx  ProductImage.tsx  Stars.tsx  VerifiedBadge.tsx
+    icons/   CategoryIcon.tsx
+  lib/
+    types.ts              # Product, Seller, Category: the shapes the UI uses
+    format.ts             # price formatting
+    data/
+      index.ts            # ONLY place pages get data from (cached with "use cache")
+      source.ts           # DataSource interface every backend implements
+      mock.ts             # mock backend (default)
+      mock-data.ts        # fictional sellers + products
+      medusa.ts           # Medusa backend stub (build step 6)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Swapping in Medusa (step 6)
+Implement the five functions in `src/lib/data/medusa.ts`, then set `DATA_SOURCE=medusa`.
+No page or component needs to change.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Placeholders
+- Product photos and maker avatars are placeholder art until sellers upload real ones.
+- All sellers and products in `mock-data.ts` are fictional.
+- Links to /search, /c/*, /p/*, /makers/*, /cart, /sell, /trust are not built yet (later steps).

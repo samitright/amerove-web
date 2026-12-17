@@ -1,0 +1,38 @@
+// Single entry point for storefront data. Pages import ONLY from here.
+// Switch backends with the DATA_SOURCE env var ("mock" | "medusa").
+import { cacheLife } from "next/cache";
+import { mockSource } from "./mock";
+import { medusaSource } from "./medusa";
+import type { DataSource } from "./source";
+
+const source: DataSource = process.env.DATA_SOURCE === "medusa" ? medusaSource : mockSource;
+
+export async function getCategories() {
+  "use cache";
+  cacheLife("hours");
+  return source.listCategories();
+}
+
+export async function getBestSellers(limit?: number) {
+  "use cache";
+  cacheLife("hours");
+  return source.listBestSellers(limit);
+}
+
+export async function getProductsByState(stateCode: string, limit?: number) {
+  "use cache";
+  cacheLife("hours");
+  return source.listProductsByState(stateCode, limit);
+}
+
+export async function getStates() {
+  "use cache";
+  cacheLife("hours");
+  return source.listStates();
+}
+
+export async function getFeaturedMakers(limit?: number) {
+  "use cache";
+  cacheLife("hours");
+  return source.listFeaturedMakers(limit);
+}
