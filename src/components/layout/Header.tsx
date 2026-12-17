@@ -11,12 +11,7 @@ function Icon({ d, className }: { d: React.ReactNode; className?: string }) {
 export function Logo() {
   return (
     <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white">
-      {/* Mark: a simple star inside a circle */}
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-          <path d="M12 3.5l2.47 5.01 5.53.8-4 3.9.94 5.5L12 16.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8z" />
-        </svg>
-      </span>
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white font-display text-xl font-extrabold text-ink">A</span>
       <span className="font-display text-2xl font-extrabold tracking-tight text-white">Amerove</span>
     </Link>
   );

@@ -5,7 +5,6 @@ import { CheckIcon } from "@/components/product/VerifiedBadge";
 export function Hero({ makers }: { makers: Seller[] }) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-cream to-white text-ink">
-      <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 select-none text-[16rem] leading-none text-ink/[0.04]">★</div>
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-semibold text-ink ring-1 ring-sand">
