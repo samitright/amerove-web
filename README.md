@@ -19,11 +19,14 @@ src/
   app/
     layout.tsx            # Header + category bar + trust strip + footer on every page
     page.tsx              # Homepage: hero, categories, best sellers, state, makers
+    p/[handle]/page.tsx   # Product page: photo, buy box, about the maker, reviews
+    not-found.tsx
     globals.css
   components/
     layout/  Header.tsx  CategoryBar.tsx  TrustStrip.tsx  Footer.tsx
     home/    Hero.tsx  CategoryGrid.tsx  BestSellers.tsx  MadeInYourState.tsx  MeetTheMakers.tsx  SectionHeading.tsx
     product/ ProductCard.tsx  ProductImage.tsx  Stars.tsx  VerifiedBadge.tsx
+             BuyBox.tsx  AboutMaker.tsx  MapPin.tsx  Reviews.tsx
     icons/   CategoryIcon.tsx
   lib/
     types.ts              # Product, Seller, Category: the shapes the UI uses
@@ -43,4 +46,4 @@ No page or component needs to change.
 ## Placeholders
 - Product photos and maker avatars are placeholder art until sellers upload real ones.
 - All sellers and products in `mock-data.ts` are fictional.
-- Links to /search, /c/*, /p/*, /makers/*, /cart, /sell, /trust are not built yet (later steps).
+- Links to /search, /c/*, /makers/*, /cart, /sell, /trust are not built yet (later steps).
