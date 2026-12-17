@@ -4,7 +4,6 @@ export async function Footer() {
   "use cache"; // lets us read the current year under Cache Components
   return (
     <footer className="mt-16 bg-ink text-gray-300 text-sm">
-      <div aria-hidden className="stripes h-1" />
       <div className="mx-auto max-w-7xl px-4 py-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
         <div>
           <h3 className="mb-2 font-bold text-white">Shop</h3>

@@ -12,7 +12,7 @@ export function Logo() {
   return (
     <Link href="/" className="group flex shrink-0 items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-white">
       {/* Mark: a simple star inside a circle */}
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brick text-white">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
           <path d="M12 3.5l2.47 5.01 5.53.8-4 3.9.94 5.5L12 16.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8z" />
         </svg>
@@ -61,7 +61,6 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
           </Link>
         </nav>
       </div>
-      <div aria-hidden className="stripes h-1" />
     </div>
   );
 }
